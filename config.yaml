@@ -1,0 +1,60 @@
+# AI Voice 项目配置文件
+# 用于管理 Whisper.cpp 和 Kokoro TTS 模型
+
+# ============ Whisper.cpp 配置 ============
+whisper:
+  # CLI 可执行文件路径
+  cli_path: "/home/jiancui2026/model/whisper.cpp/build/bin/whisper-cli"
+  # 模型文件路径
+  model_path: "/home/jiancui2026/model/whisper.cpp/models/ggml-small-q5_1.bin"
+  # 语言设置 (auto: 自动检测)
+  language: "auto"
+  # 输出格式
+  output_format: "txt"
+
+# ============ Kokoro 配置 ============
+kokoro:
+  # ============ PyTorch 版本 ============
+  pth:
+    # 模型ID (HuggingFace)
+    repo_id: "hexgrad/Kokoro-82M-v1.1-zh"
+    # 本地模型路径 (如果有)
+    local_model_path: "/home/jiancui2026/model/kokoro/pth/kokoro-v1_1-zh.pth"
+    # 语音名称
+    default_voice: "zf_001"
+
+  # ============ ONNX 版本 ============
+  onnx:
+    # 模型文件路径
+    model_path: "/home/jiancui2026/model/kokoro/onx/model_int8.onnx"
+    # 语音文件路径
+    voices_path: "/home/jiancui2026/model/kokoro/onx/zf_001.bin"
+    # 语言代码
+    lang: "zh"
+    # 语音名称
+    default_voice: "zf_001"
+
+  # ============ TTS.cpp (GGUF) 版本 ============
+  gguf:
+    # CLI 可执行文件路径
+    cli_path: "/home/jiancui2026/model/TTS.cpp/build/bin/tts-cli"
+    # 模型文件路径
+    model_path: "/home/jiancui2026/model/kokoro/gguf/Kokoro_no_espeak_Q8.gguf"
+    # 语音名称
+    default_voice: "af_heart"
+
+# ============ 输出配置 ============
+output:
+  # 音频采样率
+  sample_rate: 24000
+  # 输出目录
+  output_dir: "/home/jiancui2026/ai-voice/output"
+
+# ============ 测试配置 ============
+test:
+  # 测试文本
+  text:
+    zh: "你好，这是中文语音合成测试"
+    en: "Hello, this is a test for speech synthesis"
+  # 测试音频文件
+  audio_file: "/home/jiancui2026/ai-voice/test.wav"
