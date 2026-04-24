@@ -54,7 +54,7 @@ output:
 test:
   # 测试文本
   text:
-    zh: "你好，这是中文语音合成测试"
+    zh: "你好，我的腰疼"
     en: "Hello, this is a test for speech synthesis"
   # 测试音频文件
   audio_file: "/home/jiancui2026/ai-voice/test.wav"

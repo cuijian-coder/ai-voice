@@ -22,7 +22,6 @@ model/
 .cache/
 *.cache
 __pycache__/
-
 # Output
 output/
 *.wav
